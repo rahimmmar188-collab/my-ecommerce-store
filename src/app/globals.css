@@ -1,0 +1,451 @@
+@import "tailwindcss";
+
+@source "../components/**/*.{js,ts,jsx,tsx}";
+@source "../app/**/*.{js,ts,jsx,tsx}";
+@source "../../src/**/*.{js,ts,jsx,tsx}";
+
+@theme {
+  /* Colors */
+  --color-bg-primary: #0F0F0F;
+  --color-bg-secondary: #111111;
+  --color-bg-card: #1F1F1F;
+  --color-bg-elevated: #252525;
+  --color-accent-teal: #FF6A00;
+  --color-accent-green: #FF8C38;
+  --color-accent-glow: rgba(255, 106, 0, 0.15);
+  --color-subtext: #B0B0B0;
+
+  /* Fonts */
+  --font-family-display: "Poppins", sans-serif;
+  --font-family-body: "Inter", sans-serif;
+
+  /* Breakpoints */
+  --breakpoint-sm: 640px;
+  --breakpoint-md: 768px;
+  --breakpoint-lg: 1024px;
+  --breakpoint-xl: 1280px;
+  --breakpoint-2xl: 1536px;
+
+  /* Max-width scale — Tailwind v4 uses --width-* for max-w-* utilities */
+  --width-xs: 20rem;
+  --width-sm: 24rem;
+  --width-md: 28rem;
+  --width-lg: 32rem;
+  --width-xl: 36rem;
+  --width-2xl: 42rem;
+  --width-3xl: 48rem;
+  --width-4xl: 56rem;
+  --width-5xl: 64rem;
+  --width-6xl: 72rem;
+  --width-7xl: 80rem;
+  --width-screen: 100vw;
+}
+
+:root {
+  --bg-primary: #0F0F0F;
+  --bg-secondary: #111111;
+  --bg-card: #1F1F1F;
+  --bg-elevated: #252525;
+  --accent-orange: #FF6A00;
+  --accent-orange-light: #FF8C38;
+  --accent-teal: #FF6A00;
+  --accent-green: #FF8C38;
+  --accent-glow: rgba(255, 106, 0, 0.15);
+  --text-primary: #ffffff;
+  --text-secondary: #B0B0B0;
+  --text-muted: #555555;
+  --border: rgba(255, 255, 255, 0.08);
+  --border-light: rgba(255, 255, 255, 0.15);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+/* Lock body scroll when modal/drawer is open */
+body.body-lock {
+  overflow: hidden;
+  touch-action: none;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: 'Inter', sans-serif;
+  line-height: 1.6;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  min-height: 100vh;
+}
+
+/* =====================
+   Layout utilities — placed in @layer utilities to properly override Tailwind v4
+   ===================== */
+
+@layer utilities {
+  .max-w-7xl {
+    max-width: 80rem; /* 1280px — force correct value */
+  }
+
+  .max-w-5xl {
+    max-width: 64rem;
+  }
+
+  .max-w-3xl {
+    max-width: 48rem; /* 768px */
+  }
+
+  .mx-auto {
+    margin-left: auto;
+    margin-right: auto;
+  }
+}
+
+/* Shorthand centered container — pure CSS, no Tailwind dependency */
+.centered-container {
+  width: 100%;
+  max-width: 80rem;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1rem;
+  padding-right: 1rem;
+}
+
+@media (min-width: 640px) {
+  .centered-container {
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+  }
+}
+
+/* Full-width centering wrapper */
+.container-xl {
+  width: 100%;
+  max-width: 80rem; /* 1280px */
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1.5rem;
+  padding-right: 1.5rem;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 4px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-primary);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--accent-orange);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent-orange-light);
+}
+
+/* Text selection */
+::selection {
+  background: var(--accent-orange);
+  color: #fff;
+}
+
+/* =====================
+   Glass morphism
+   ===================== */
+.glass {
+  background: rgba(31, 31, 31, 0.80);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--border);
+}
+
+.glass-light {
+  background: rgba(255, 255, 255, 0.04);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--border-light);
+}
+
+/* =====================
+   Glow effects
+   ===================== */
+.glow-teal {
+  box-shadow: 0 0 30px rgba(255, 106, 0, 0.25), 0 0 60px rgba(255, 106, 0, 0.08);
+}
+.glow-text {
+  text-shadow: 0 0 40px rgba(255, 106, 0, 0.5);
+}
+.text-gradient {
+  background: linear-gradient(135deg, #FF6A00 0%, #FF8C38 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Font utilities */
+.font-display {
+  font-family: 'Poppins', sans-serif;
+}
+
+/* =====================
+   Hover underline
+   ===================== */
+.hover-underline {
+  position: relative;
+}
+.hover-underline::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 0;
+  height: 1px;
+  background: var(--accent-orange);
+  transition: width 0.3s ease;
+}
+.hover-underline:hover::after {
+  width: 100%;
+}
+
+/* =====================
+   Skeleton shimmer
+   ===================== */
+.skeleton {
+  background: linear-gradient(90deg, var(--bg-card) 25%, var(--bg-elevated) 50%, var(--bg-card) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+}
+@keyframes shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+/* =====================
+   Button styles
+   ===================== */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 32px;
+  background: linear-gradient(135deg, #FF6A00 0%, #FF8C38 100%);
+  color: #fff;
+  font-weight: 700;
+  font-size: 13px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-family: 'Poppins', sans-serif;
+  box-shadow: 0 4px 20px rgba(255, 106, 0, 0.3);
+}
+.btn-primary:hover {
+  background: linear-gradient(135deg, #FF8C38 0%, #FF6A00 100%);
+  box-shadow: 0 6px 28px rgba(255, 106, 0, 0.5);
+  transform: translateY(-2px);
+}
+
+.btn-outline {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 13px 31px;
+  background: transparent;
+  color: var(--text-primary);
+  font-weight: 600;
+  font-size: 13px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  border: 1px solid var(--border-light);
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-family: 'Poppins', sans-serif;
+}
+.btn-outline:hover {
+  border-color: var(--accent-orange);
+  color: var(--accent-orange);
+  box-shadow: 0 0 20px rgba(255, 106, 0, 0.15);
+}
+
+/* Tag/badge */
+.badge-new {
+  background: var(--accent-orange);
+  color: #fff;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 3px 8px;
+  border-radius: 4px;
+  font-family: 'Poppins', sans-serif;
+}
+
+/* Page transition */
+.page-enter {
+  opacity: 0;
+  transform: translateY(20px);
+}
+.page-enter-active {
+  opacity: 1;
+  transform: translateY(0);
+  transition: all 0.4s ease;
+}
+
+/* =====================
+   Loading animation
+   ===================== */
+@keyframes spin-slow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+.animate-spin-slow {
+  animation: spin-slow 3s linear infinite;
+}
+
+/* =====================
+   Card hover lift
+   ===================== */
+.card-hover {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.card-hover:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4), 0 0 0 1px rgba(255, 106, 0, 0.2);
+}
+
+/* =====================
+   Page Loading Splash
+   ===================== */
+@keyframes splash-fade {
+  0% { opacity: 1; }
+  80% { opacity: 1; }
+  100% { opacity: 0; pointer-events: none; }
+}
+.splash-screen {
+  animation: splash-fade 1.6s ease forwards;
+}
+
+@keyframes loader-bar {
+  from { width: 0%; }
+  to { width: 100%; }
+}
+
+/* =====================
+   Orange Glow Pulse
+   ===================== */
+@keyframes glow-pulse {
+  0%, 100% { box-shadow: 0 0 20px rgba(255, 106, 0, 0.2); }
+  50% { box-shadow: 0 0 40px rgba(255, 106, 0, 0.5); }
+}
+.glow-pulse {
+  animation: glow-pulse 3s ease-in-out infinite;
+}
+
+/* =====================
+   Floating badge bounce
+   ===================== */
+@keyframes float-badge {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-6px); }
+}
+.float-badge {
+  animation: float-badge 3s ease-in-out infinite;
+}
+
+/* =====================
+   Section separator line
+   ===================== */
+.section-sep {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255,106,0,0.3), transparent);
+  margin: 0 auto;
+  max-width: 80rem;
+}
+
+/* =====================
+   Input focus glow
+   ===================== */
+input:focus, textarea:focus {
+  box-shadow: 0 0 0 2px rgba(255, 106, 0, 0.1);
+}
+
+/* =====================
+   Image hover zoom wrapper
+   ===================== */
+.img-zoom {
+  overflow: hidden;
+}
+.img-zoom img {
+  transition: transform 0.5s ease;
+}
+.img-zoom:hover img {
+  transform: scale(1.06);
+}
+
+/* =====================
+   Hero badge pill
+   ===================== */
+.hero-badge {
+  background: linear-gradient(135deg, rgba(255,106,0,0.15), rgba(255,140,56,0.08));
+  border: 1px solid rgba(255,106,0,0.3);
+  border-radius: 999px;
+  padding: 6px 16px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #FF6A00;
+  font-family: 'Poppins', sans-serif;
+}
+
+/* =====================
+   Mobile Utilities
+   ===================== */
+
+/* Hide scrollbar on horizontal scroll containers */
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+
+/* Button sizing for mobile touch targets */
+@media (max-width: 639px) {
+  .btn-primary {
+    padding: 12px 24px;
+    font-size: 12px;
+  }
+  .btn-outline {
+    padding: 11px 20px;
+    font-size: 12px;
+  }
+}
+
+/* Safe area padding for iOS notch devices */
+@supports (padding-bottom: env(safe-area-inset-bottom)) {
+  .fixed.bottom-0 {
+    padding-bottom: calc(0.75rem + env(safe-area-inset-bottom));
+  }
+}
